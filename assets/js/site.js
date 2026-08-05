@@ -78,6 +78,9 @@
         'app and a PHP/MySQL backend, returning a class, a confidence score and a maintenance ' +
         'recommendation, with an analytics dashboard, anomaly alerts and CSV reporting.',
       stack: ['PyTorch', 'Faster R-CNN', 'YOLOv8', 'ResNet-50', 'FastAPI', 'Flutter', 'PHP / MySQL'],
+      // Runs the exported model in the visitor's browser. demo.js and its ~17 MB
+      // of runtime + weights load only when someone asks for a prediction.
+      demo: true,
       cover: { src: 'solarscan-predictions-cover', w: 520, h: 1040,
                alt: 'Solar panel photographs labelled by the model with its predicted class and confidence score.' },
       links: [
@@ -713,6 +716,10 @@
         '</ul></div>';
     }
 
+    // In-browser model demo. The container is injected now; demo.js is fetched
+    // on first open and renders into it.
+    if (p.demo) html += '<div id="solarscan-demo"></div>';
+
     // A live embed, if one has been published for this project (Hugging Face
     // Space, Power BI publish-to-web, …). Lazy so it costs nothing until opened.
     if (p.embed) {
@@ -785,6 +792,36 @@
     lastFocus = document.activeElement;
     dialog.showModal();
     $('#dialog-close').focus();
+
+    if (p.demo) mountDemo();
+  }
+
+  /** Fetch demo.js once, then render the demo into its container. */
+  var demoScript = null;
+  function mountDemo() {
+    var host = $('#solarscan-demo');
+    if (!host) return;
+
+    if (window.SolarScanDemo) { window.SolarScanDemo.render(host); return; }
+
+    if (!demoScript) {
+      demoScript = new Promise(function (resolve, reject) {
+        var s = document.createElement('script');
+        s.src = 'assets/js/demo.js';
+        s.onload = resolve;
+        s.onerror = reject;
+        document.head.appendChild(s);
+      });
+    }
+    demoScript
+      .then(function () {
+        // The dialog may have been closed and reopened while this loaded.
+        var h = $('#solarscan-demo');
+        if (h && window.SolarScanDemo) window.SolarScanDemo.render(h);
+      })
+      .catch(function () {
+        demoScript = null;   // allow a retry on the next open
+      });
   }
 
   function initDialog() {

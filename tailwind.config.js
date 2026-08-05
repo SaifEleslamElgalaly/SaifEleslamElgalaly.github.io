@@ -6,7 +6,7 @@
  * src/input.css. See README.md.
  */
 module.exports = {
-  content: ['./index.html', './assets/js/site.js'],
+  content: ['./index.html', './assets/js/site.js', './assets/js/demo.js'],
   darkMode: ['class', '[data-theme="dark"]'],
   theme: {
     extend: {
