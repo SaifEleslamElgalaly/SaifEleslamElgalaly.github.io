@@ -84,6 +84,7 @@
       cover: { src: 'solarscan-predictions-cover', w: 520, h: 1040,
                alt: 'Solar panel photographs labelled by the model with its predicted class and confidence score.' },
       links: [
+        { label: 'Model on Hugging Face', href: 'https://huggingface.co/saifElgalaly/solarscan-yolov8n-cls' },
         { label: 'Defense presentation (PPTX, 4.0 MB)', href: 'assets/files/solarscan-defense-presentation.pptx' },
       ],
       /* Live demo. Once the Hugging Face Space is published, set this to its
