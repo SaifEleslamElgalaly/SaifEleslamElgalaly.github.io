@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saif Elgalaly — Selected data science work</title>
+<meta name="description" content="Machine learning and analytics projects: solar panel defect detection with Faster R-CNN and YOLOv8, churn prediction, image classification, and BI dashboards in Power BI and Excel Power Pivot.">
+<link rel="canonical" href="https://saifeleslamelgalaly.github.io/">
+
+<!-- Theme is resolved before first paint so there is never a flash of the
+     wrong palette. Dark is the default; we only opt out to light. -->
+<script>
+(function () {
+  try {
+    if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+      document.documentElement.dataset.theme = 'light';
+    }
+  } catch (e) { /* keep the dark default */ }
+})();
+</script>
+
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/SpaceGrotesk-700.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/Inter-400.woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://saifeleslamelgalaly.github.io/">
+<meta property="og:title" content="Saif Elgalaly — Selected data science work">
+<meta property="og:description" content="Computer vision, predictive modelling and BI dashboards — with the evaluation output behind each one.">
+<meta property="og:image" content="https://saifeleslamelgalaly.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Saif Elgalaly — Selected data science work">
+<meta name="twitter:description" content="Computer vision, predictive modelling and BI dashboards — with the evaluation output behind each one.">
+<meta name="twitter:image" content="https://saifeleslamelgalaly.github.io/assets/img/og.png">
+</head>
+
+<body class="font-sans antialiased">
+<a href="#work" class="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:m-3 focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:font-medium focus:text-bg">Skip to the work</a>
+
+<!-- ============================================================== nav === -->
+<header class="sticky top-0 z-40 border-b border-line/70 bg-bg/85 backdrop-blur">
+  <nav class="mx-auto flex max-w-6xl items-center gap-4 px-5 py-3.5" aria-label="Primary">
+    <a href="#top" class="font-display text-[0.95rem] font-bold tracking-tight">
+      Saif&nbsp;Elgalaly<span class="text-accent">.</span>
+    </a>
+    <span class="hidden text-sm text-muted sm:inline">Data Scientist</span>
+
+    <ul class="ml-auto flex items-center gap-2">
+      <li>
+        <a href="https://github.com/SaifEleslamElgalaly" target="_blank" rel="noopener noreferrer"
+           class="grid h-9 w-9 place-items-center rounded-md border border-line text-muted transition hover:border-accent hover:text-accent" aria-label="GitHub profile">
+          <svg class="h-[17px] w-[17px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.1.82-.26.82-.58v-2c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.96 0-1.32.47-2.39 1.24-3.23-.13-.3-.54-1.53.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.23 0 4.63-2.8 5.65-5.48 5.95.43.37.82 1.1.82 2.22v3.29c0 .32.21.69.83.57A12 12 0 0 0 12 .5Z"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.kaggle.com/saifeleslamelgalaly" target="_blank" rel="noopener noreferrer"
+           class="grid h-9 w-9 place-items-center rounded-md border border-line text-muted transition hover:border-accent hover:text-accent" aria-label="Kaggle profile">
+          <svg class="h-[17px] w-[17px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.83 23.7c-.02.14-.15.3-.4.3h-3.16a.6.6 0 0 1-.48-.23l-5-6.3-1.44 1.37V23.6c0 .27-.13.4-.4.4H5.4c-.27 0-.4-.13-.4-.4V.4c0-.27.13-.4.4-.4h2.55c.27 0 .4.13.4.4v13.97l6.04-6.1a.7.7 0 0 1 .5-.23h3.27c.24 0 .38.1.42.3.04.18 0 .33-.13.44l-6.36 6.14 6.6 8.34c.1.1.14.24.14.44Z"/></svg>
+        </a>
+      </li>
+      <li>
+        <button id="theme-toggle" type="button"
+                class="grid h-9 w-9 place-items-center rounded-md border border-line text-muted transition hover:border-accent hover:text-accent"
+                aria-label="Switch to light theme">
+          <svg class="h-4 w-4" data-icon="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M5.6 5.6 7.2 7.2M16.8 16.8l1.6 1.6M18.4 5.6 16.8 7.2M7.2 16.8l-1.6 1.6" stroke-linecap="round"/>
+          </svg>
+          <svg class="hidden h-4 w-4" data-icon="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ============================================================= intro === -->
+<!-- Deliberately not an "about me": this page is the work, not the person.
+     The confusion matrix is the thesis — a real evaluation artefact. -->
+<section class="mx-auto max-w-6xl px-5 pb-16 pt-14 md:pt-20">
+  <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_auto]">
+    <div>
+      <p class="eyebrow mb-5">Selected work</p>
+      <h1 class="font-display text-display font-bold">
+        Models, and<br>the evidence<br>they worked.
+      </h1>
+      <p class="mt-7 max-w-measure text-lg leading-relaxed text-muted">
+        Six projects in computer vision, predictive modelling and business analytics.
+        Every number below is read from the project's own evaluation output — where a
+        model was benchmarked but not shipped, both facts are stated.
+      </p>
+      <div class="mt-8">
+        <a href="#work" class="rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-bg transition hover:opacity-90">
+          See the work
+        </a>
+      </div>
+    </div>
+
+    <!-- Signature: the real SolarScan validation confusion matrix.
+         Its diagonal (187 of 204) is exactly the reported 91.67% top-1. -->
+    <figure class="lg:w-[19rem]">
+      <div id="confusion-matrix" class="cm-grid" role="img"
+           aria-label="Confusion matrix from SolarScan validation: 187 of 204 images classified correctly across six panel-condition classes.">
+      </div>
+      <figcaption class="mt-4 space-y-1.5 text-xs leading-relaxed text-muted">
+        <span class="eyebrow block">SolarScan · validation set</span>
+        <span class="block">
+          <span class="font-mono text-fg">187 / 204</span> correct across 6 classes —
+          the <span class="text-accent">diagonal</span> is the 91.67% top-1.
+        </span>
+        <button id="cm-toggle" type="button" class="mt-1 font-mono text-[0.7rem] text-muted underline decoration-dotted underline-offset-4 transition hover:text-accent">
+          show counts
+        </button>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================================================= work === -->
+<section id="work" class="border-t border-line/60">
+  <div class="mx-auto max-w-6xl px-5 py-14 md:py-18">
+    <div id="project-grid" class="grid gap-5 lg:grid-cols-2"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="border-t border-line/60">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-8 text-xs text-muted">
+    <p>© <span id="year"></span> Saif Elgalaly</p>
+    <p class="font-mono">Plain HTML, Tailwind and vanilla JS.</p>
+  </div>
+</footer>
+
+<!-- Project detail dialog. Content is injected per card; the element is
+     reused so there is only ever one dialog in the DOM. -->
+<dialog id="project-dialog"
+        class="w-[min(58rem,92vw)] rounded-lg border border-line bg-surface p-0 text-fg backdrop:bg-black/70 backdrop:backdrop-blur-sm">
+  <div class="max-h-[86vh] overflow-y-auto">
+    <div class="sticky top-0 z-10 flex items-start gap-4 border-b border-line bg-surface/95 px-6 py-4 backdrop-blur sm:px-8">
+      <div class="min-w-0">
+        <p class="eyebrow" id="dialog-eyebrow"></p>
+        <h2 class="mt-1 font-display text-xl font-bold sm:text-2xl" id="dialog-title"></h2>
+      </div>
+      <button type="button" id="dialog-close"
+              class="ml-auto grid h-9 w-9 shrink-0 place-items-center rounded-md border border-line text-muted transition hover:border-accent hover:text-accent"
+              aria-label="Close">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="px-6 py-7 sm:px-8" id="dialog-body"></div>
+  </div>
+</dialog>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>

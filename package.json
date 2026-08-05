@@ -1,0 +1,14 @@
+{
+  "name": "saif-elgalaly-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal portfolio site. The compiled CSS is committed, so deploying needs no build step.",
+  "scripts": {
+    "css": "tailwindcss -c tailwind.config.js -i src/input.css -o assets/css/site.css --minify",
+    "watch": "tailwindcss -c tailwind.config.js -i src/input.css -o assets/css/site.css --watch",
+    "serve": "python -m http.server 8080"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

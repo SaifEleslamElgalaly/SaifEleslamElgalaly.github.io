@@ -1,0 +1,189 @@
+/**
+ * Tailwind source. Compiled to ../assets/css/site.css (committed).
+ * Custom layers hold only what utilities can't express: the theme tokens,
+ * the self-hosted faces, and the confusion-matrix signature element.
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------- fonts --- */
+@font-face {
+  font-family: 'Space Grotesk'; font-style: normal; font-weight: 700; font-display: swap;
+  src: url('../fonts/SpaceGrotesk-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('../fonts/Inter-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap;
+  src: url('../fonts/Inter-600.woff2') format('woff2');
+}
+
+/* --------------------------------------------------------------- tokens --- */
+@layer base {
+  /* Dark is the default so the inline head script only ever has to opt *out*. */
+  :root,
+  [data-theme='dark'] {
+    --bg: #0b0e13;
+    --surface: #11151c;
+    --raised: #161b24;
+    --line: #232b38;
+    --fg: #e9eef5;
+    --muted: #8da0b6;
+    --accent: #f2a03d;
+    --accent-soft: rgba(242, 160, 61, 0.12);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 12px 32px -12px rgba(0, 0, 0, 0.7);
+    /* Chart marks are a separate token from the UI accent: data marks need the
+       mode's own lightness band (dark L 0.48–0.67), text needs a lighter step.
+       Both validated against the card surface with the dataviz validator. */
+    --chart-mark: #c8801f;
+    --chart-grid: #1e2531;
+  }
+
+  [data-theme='light'] {
+    --bg: #fcfbf9;
+    --surface: #ffffff;
+    --raised: #f5f3ef;
+    --line: #e4e0d9;
+    --fg: #14181f;
+    --muted: #5c6673;
+    --accent: #9a5300;
+    --accent-soft: rgba(154, 83, 0, 0.09);
+    --shadow: 0 1px 2px rgba(20, 24, 31, 0.05), 0 12px 28px -14px rgba(20, 24, 31, 0.22);
+    --chart-mark: #9a5300;
+    --chart-grid: #e8e4dc;
+  }
+
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-feature-settings: 'cv05' 1, 'ss01' 1;
+    /* Colour is the only thing that transitions on theme change. */
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  /* One focus treatment everywhere, always visible. */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  ::selection { background: var(--accent); color: var(--bg); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Small-caps mono label used for every structural marker on the page. */
+  .eyebrow {
+    @apply font-mono text-[0.7rem] uppercase tracking-[0.18em] text-muted;
+  }
+
+  /* Reveal-on-scroll. Starts hidden only when JS is present (see site.js), so
+     the page is fully readable if the script never runs. */
+  .reveal { opacity: 0; transform: translateY(14px); }
+  .reveal-in { opacity: 1; transform: none; transition: opacity 0.5s ease, transform 0.5s ease; }
+
+  /* ---- signature: the SolarScan validation confusion matrix ---------------
+     Rendered from the real 6x6 counts (n=204). Cell tint is scaled by count,
+     the diagonal carries the accent. Built by site.js. */
+  .cm-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .cm-cell {
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 2px;
+    /* Every cell keeps a visible base so the grid always reads as a full 6x6 —
+       a zero is a meaningful result, not an absence. */
+    background: var(--raised);
+    font: 500 0.62rem/1 ui-monospace, Consolas, monospace;
+    color: transparent;
+    transition: transform 0.18s ease, color 0.18s ease;
+  }
+  /* Non-zero cells tint on top of that base, scaled by count. */
+  .cm-cell[data-n]:not([data-n='0']) {
+    background: color-mix(in srgb, var(--muted) calc(18% + var(--v) * 52%), var(--raised));
+  }
+  /* Matches the specificity of the rule above (0,3,0) and follows it, so the
+     diagonal wins the tie. `:not()` takes its argument's specificity — without
+     the extra [data-n] here the accent would be silently overridden. */
+  .cm-cell[data-n][data-hit='1'] {
+    background: color-mix(in srgb, var(--accent) calc(25% + var(--v) * 75%), var(--raised));
+  }
+  /* Counts stay hidden until the reader asks for them — hover, focus, or the
+     "show counts" toggle. Keeps the hero graphic quiet at rest. */
+  .cm-grid:hover .cm-cell[data-n]:not([data-n='0']),
+  .cm-grid.cm-show .cm-cell[data-n]:not([data-n='0']) {
+    color: var(--bg);
+  }
+  [data-theme='light'] .cm-grid:hover .cm-cell[data-n]:not([data-n='0']):not([data-hit='1']),
+  [data-theme='light'] .cm-grid.cm-show .cm-cell[data-n]:not([data-n='0']):not([data-hit='1']) {
+    color: var(--fg);
+  }
+  .cm-cell:hover { transform: scale(1.12); z-index: 1; }
+
+  /* Stagger the matrix in once, as the page's single orchestrated moment. */
+  @media (prefers-reduced-motion: no-preference) {
+    .cm-cell { animation: cm-pop 0.4s ease both; animation-delay: calc(var(--i) * 14ms); }
+  }
+  @keyframes cm-pop { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: none; } }
+
+  /* ---- charts -------------------------------------------------------------
+     Single-series magnitude data, so one hue carries every mark and there is no
+     legend. Text always wears text tokens, never the data colour. */
+  /* Cap the render width so viewBox units stay ≈ CSS px — otherwise upscaling
+     inflates the 24px bar cap and the 11px label type along with it. */
+  .cx { width: 100%; max-width: 640px; height: auto; display: block; overflow: visible; }
+  .cx-mark { fill: var(--chart-mark); transition: opacity 0.15s ease; }
+  .cx-mark:hover, .cx-mark:focus-visible { opacity: 0.82; }
+  .cx-fig:hover .cx-mark:not(:hover) { opacity: 0.55; }
+  /* Gridlines and axes: hairline, solid, one step off the surface. */
+  .cx-grid, .cx-axis { stroke: var(--chart-grid); stroke-width: 1; }
+  .cx-tick, .cx-cat, .cx-value {
+    font: 500 11px/1 Inter, system-ui, sans-serif;
+    fill: var(--muted);
+  }
+  .cx-value { font-variant-numeric: tabular-nums; fill: var(--fg); }
+  .cx-cat { fill: var(--muted); }
+
+  .cx-table {
+    width: 100%; margin-top: 0.5rem; border-collapse: collapse;
+    font: 400 0.72rem/1.5 ui-monospace, Consolas, monospace;
+  }
+  .cx-table th, .cx-table td {
+    padding: 0.3rem 0.5rem; text-align: left;
+    border-bottom: 1px solid var(--line); color: var(--muted);
+  }
+  .cx-table td { text-align: right; font-variant-numeric: tabular-nums; color: var(--fg); }
+  .cx-table thead th { color: var(--fg); }
+
+  /* Hover tooltip, shared by every chart (delegated in site.js). */
+  .cx-tip {
+    position: fixed; top: 0; left: 0; z-index: 60; pointer-events: none;
+    display: grid; gap: 2px; padding: 0.4rem 0.6rem;
+    border: 1px solid var(--line); border-radius: 6px;
+    background: var(--raised); box-shadow: var(--shadow);
+    opacity: 0; transition: opacity 0.12s ease;
+  }
+  .cx-tip.is-on { opacity: 1; }
+  .cx-tip-k { font: 500 0.7rem/1.2 Inter, sans-serif; color: var(--muted); }
+  .cx-tip-v {
+    font: 500 0.78rem/1.2 ui-monospace, Consolas, monospace;
+    color: var(--fg); font-variant-numeric: tabular-nums;
+  }
+}
