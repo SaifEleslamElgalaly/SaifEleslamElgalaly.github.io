@@ -83,6 +83,12 @@
       links: [
         { label: 'Defense presentation (PPTX, 4.0 MB)', href: 'assets/files/solarscan-defense-presentation.pptx' },
       ],
+      /* Live demo. Once the Hugging Face Space is published, set this to its
+         embed URL (https://<user>-<space>.hf.space) and the case study renders
+         the working model inline. Loaded lazily, so it costs nothing until the
+         dialog is opened. */
+      embed: null,
+      embedLabel: 'Try the model — upload a solar panel photo',
       figures: [
         { src: 'solarscan-confusion-matrix', ext: 'png', w: 1400, h: 1050,
           cap: 'Validation confusion matrix across the six classes (n = 204).',
@@ -118,46 +124,6 @@
         'These are validation-set figures. The team documented 35.8% train/val overlap in the ' +
         'dataset and no held-out test split, so 91.67% is an upper bound rather than field ' +
         'accuracy — a de-duplicated split and retrain was the agreed next step.',
-    },
-
-    {
-      id: 'churn',
-      name: 'Customer Churn Prediction',
-      tagline: 'Predicting which customers leave, and why',
-      metrics: [{ v: '5-fold', l: 'cross-validated' }],
-      metricNote: 'Evaluation method',
-      problem:
-        'Retention budget only pays off if it reaches the customers who are actually about ' +
-        'to leave, which means predicting churn before it happens.',
-      data: 'Customer records prepared and explored in pandas.',
-      approach:
-        'Exploratory data analysis to find which behaviours separate churners from the rest, ' +
-        'then feature selection, and models built with scikit-learn and visualised with matplotlib.',
-      result:
-        'Models assessed with cross-validation rather than a single split, so the reported ' +
-        'performance reflects how they behave on unseen customers.',
-      stack: ['Python', 'pandas', 'scikit-learn', 'matplotlib'],
-      links: [],
-      note: 'Headline metrics to be added — see README.',
-    },
-
-    {
-      id: 'food101',
-      name: 'Food-101 Image Classification',
-      tagline: 'Fine-tuned CNNs on a deliberately hard dataset',
-      metrics: [{ v: '101', l: 'food categories' }],
-      metricNote: 'Classification target',
-      problem:
-        'Food-101 is a standard stress test for image classification: many classes, and ' +
-        'photographs that vary wildly in lighting, plating and angle.',
-      data: 'The Food-101 dataset — 101 food categories.',
-      approach:
-        'Fine-tuned convolutional neural networks in PyTorch, with a data augmentation and ' +
-        'preprocessing pipeline built to improve robustness and generalisation.',
-      result: 'Surpassed a 70% accuracy threshold on the dataset.',
-      stack: ['Python', 'PyTorch', 'CNNs', 'Data augmentation'],
-      links: [],
-      note: 'Final test accuracy to be added — see README.',
     },
 
     {
@@ -223,6 +189,51 @@
         { label: 'Workbook (XLSX, 456 KB)', href: 'assets/files/sales-analytics-dashboard.xlsx' },
       ],
       charts: true,
+    },
+
+    {
+      id: 'churn',
+      // `tier: 'early'` drops a project below the "Earlier work" divider. These
+      // two are the oldest, have no surviving code or data, and come out
+      // entirely once there are newer projects to replace them.
+      tier: 'early',
+      name: 'Customer Churn Prediction',
+      tagline: 'Predicting which customers leave, and why',
+      metrics: [{ v: '5-fold', l: 'cross-validated' }],
+      metricNote: 'Evaluation method',
+      problem:
+        'Retention budget only pays off if it reaches the customers who are actually about ' +
+        'to leave, which means predicting churn before it happens.',
+      data: 'Customer records prepared and explored in pandas.',
+      approach:
+        'Exploratory data analysis to find which behaviours separate churners from the rest, ' +
+        'then feature selection, and models built with scikit-learn and visualised with matplotlib.',
+      result:
+        'Models assessed with cross-validation rather than a single split, so the reported ' +
+        'performance reflects how they behave on unseen customers.',
+      stack: ['Python', 'pandas', 'scikit-learn', 'matplotlib'],
+      links: [],
+      note: 'Headline metrics to be added — see README.',
+    },
+
+    {
+      id: 'food101',
+      tier: 'early',
+      name: 'Food-101 Image Classification',
+      tagline: 'Fine-tuned CNNs on a deliberately hard dataset',
+      metrics: [{ v: '101', l: 'food categories' }],
+      metricNote: 'Classification target',
+      problem:
+        'Food-101 is a standard stress test for image classification: many classes, and ' +
+        'photographs that vary wildly in lighting, plating and angle.',
+      data: 'The Food-101 dataset — 101 food categories.',
+      approach:
+        'Fine-tuned convolutional neural networks in PyTorch, with a data augmentation and ' +
+        'preprocessing pipeline built to improve robustness and generalisation.',
+      result: 'Surpassed a 70% accuracy threshold on the dataset.',
+      stack: ['Python', 'PyTorch', 'CNNs', 'Data augmentation'],
+      links: [],
+      note: 'Final test accuracy to be added — see README.',
     },
   ];
 
@@ -481,8 +492,23 @@
 
   function renderProjects() {
     var host = $('#project-grid');
+    var earlyStarted = false;
 
     PROJECTS.forEach(function (p, i) {
+      // Competitions, then a divider, sit between the current work and the
+      // early projects — so the page's weakest cards are framed, not buried.
+      if (p.tier === 'early' && !earlyStarted) {
+        earlyStarted = true;
+        host.appendChild(competitionsCard());
+        var divider = el('div', 'reveal mt-6 lg:col-span-2');
+        divider.innerHTML =
+          '<div class="flex items-center gap-4 border-t border-line pt-6">' +
+            '<span class="eyebrow">Earlier work</span>' +
+            '<span class="text-sm text-muted">First projects — kept for the record.</span>' +
+          '</div>';
+        host.appendChild(divider);
+      }
+
       var featured = i === 0;
       var wide = featured || p.charts;
       var card = el('article',
@@ -554,11 +580,17 @@
       host.appendChild(card);
     });
 
-    // Competitions: one compact combined card, no headline metric to report.
+    // Only if the early-work divider never fired — otherwise Competitions has
+    // already been placed above it.
+    if (!earlyStarted) host.appendChild(competitionsCard());
+  }
+
+  /** Competitions: one compact combined card. Unnumbered — it isn't a project
+   *  slot, and numbering it would collide with the early-work cards after it. */
+  function competitionsCard() {
     var comp = el('article', 'reveal rounded-lg border border-line bg-surface p-6 sm:p-8 lg:col-span-2');
     comp.innerHTML =
       '<div class="flex flex-wrap items-center gap-3">' +
-        '<span class="font-mono text-xs text-muted">06</span>' +
         '<span class="eyebrow">Competitions</span>' +
       '</div>' +
       '<div class="mt-6 grid gap-8 md:grid-cols-2">' +
@@ -579,7 +611,7 @@
           );
         }).join('') +
       '</div>';
-    host.appendChild(comp);
+    return comp;
   }
 
   /* ============================================== confusion matrix ======== */
@@ -681,13 +713,21 @@
         '</ul></div>';
     }
 
-    // Power BI: a live embed once published, otherwise the verified model.
+    // A live embed, if one has been published for this project (Hugging Face
+    // Space, Power BI publish-to-web, …). Lazy so it costs nothing until opened.
+    if (p.embed) {
+      html +=
+        '<div class="mt-9">' +
+          (p.embedLabel ? '<p class="eyebrow mb-3">' + esc(p.embedLabel) + '</p>' : '') +
+          '<div class="aspect-[16/10] w-full overflow-hidden rounded-lg border border-line">' +
+            '<iframe src="' + p.embed + '" class="h-full w-full" loading="lazy" frameborder="0" ' +
+            'allowfullscreen title="' + esc(p.name) + ' — live demo"></iframe>' +
+          '</div>' +
+        '</div>';
+    }
+
+    // Power BI: the verified model behind the report.
     if (p.model) {
-      if (p.embed) {
-        html += '<div class="mt-9 aspect-[16/10] w-full overflow-hidden rounded-lg border border-line">' +
-          '<iframe src="' + p.embed + '" class="h-full w-full" frameborder="0" allowfullscreen ' +
-          'title="Sales Performance Dashboard — live Power BI report"></iframe></div>';
-      }
       html += '<div class="mt-9 grid gap-5 sm:grid-cols-2">' +
         [['Model tables', p.model.tables], ['DAX measures', p.model.measures],
          ['Slice by', p.model.dims], ['Visuals on the page', p.model.visuals]]
