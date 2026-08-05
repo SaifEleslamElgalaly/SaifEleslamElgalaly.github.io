@@ -84,6 +84,7 @@
       cover: { src: 'solarscan-predictions-cover', w: 520, h: 1040,
                alt: 'Solar panel photographs labelled by the model with its predicted class and confidence score.' },
       links: [
+        { label: 'Repository', href: 'https://github.com/SaifEleslamElgalaly/solarscan' },
         { label: 'Model on Hugging Face', href: 'https://huggingface.co/saifElgalaly/solarscan-yolov8n-cls' },
         { label: 'Defense presentation (PPTX, 4.0 MB)', href: 'assets/files/solarscan-defense-presentation.pptx' },
       ],
@@ -151,6 +152,7 @@
         'segment and year.',
       stack: ['Power BI', 'DAX', 'Star schema', 'Data modelling'],
       links: [
+        { label: 'Repository', href: 'https://github.com/SaifEleslamElgalaly/sales-performance-powerbi' },
         { label: 'Power BI file (PBIX, 100 KB)', href: 'assets/files/sales-performance-dashboard.pbix' },
       ],
       /* PUBLISHING THE LIVE REPORT: in Power BI Service open the report and choose
@@ -190,6 +192,7 @@
         'top products.',
       stack: ['Excel', 'Power Pivot', 'Power Query', 'DAX', 'Star schema'],
       links: [
+        { label: 'Repository', href: 'https://github.com/SaifEleslamElgalaly/sales-analytics-excel' },
         { label: 'Workbook (XLSX, 456 KB)', href: 'assets/files/sales-analytics-dashboard.xlsx' },
       ],
       charts: true,
@@ -225,19 +228,27 @@
       tier: 'early',
       name: 'Food-101 Image Classification',
       tagline: 'Fine-tuned CNNs on a deliberately hard dataset',
-      metrics: [{ v: '101', l: 'food categories' }],
-      metricNote: 'Classification target',
+      metrics: [{ v: '73.9%', l: 'validation accuracy' }],
+      metricNote: 'InceptionV3, 101 classes — best epoch',
       problem:
-        'Food-101 is a standard stress test for image classification: many classes, and ' +
-        'photographs that vary wildly in lighting, plating and angle.',
-      data: 'The Food-101 dataset — 101 food categories.',
+        'Food-101 is a standard stress test for image classification: 101 classes, and ' +
+        'photographs that vary wildly in lighting, plating and angle. Random guessing ' +
+        'scores under 1%.',
+      data:
+        'The full Food-101 dataset — 68,175 training images and 7,575 validation across all ' +
+        '101 categories, with 25,250 held back as a test set.',
       approach:
-        'Fine-tuned convolutional neural networks in PyTorch, with a data augmentation and ' +
-        'preprocessing pipeline built to improve robustness and generalisation.',
-      result: 'Surpassed a 70% accuracy threshold on the dataset.',
-      stack: ['Python', 'PyTorch', 'CNNs', 'Data augmentation'],
-      links: [],
-      note: 'Final test accuracy to be added — see README.',
+        'Transfer learning from InceptionV3 at 299×299, then progressive fine-tuning in ' +
+        'several stages, with an augmentation and preprocessing pipeline for robustness. ' +
+        'Classical baselines — SVM, KNN, random forest, XGBoost and naive Bayes on ' +
+        'PCA-reduced features — were trained first for comparison.',
+      result:
+        'Validation accuracy climbed across the fine-tuning stages to 73.9%, against a ' +
+        '1% random baseline on 101 classes.',
+      stack: ['Python', 'TensorFlow / Keras', 'InceptionV3', 'Transfer learning', 'scikit-learn'],
+      links: [
+        { label: 'Repository', href: 'https://github.com/SaifEleslamElgalaly/food-101-classification' },
+      ],
     },
   ];
 
