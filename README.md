@@ -119,14 +119,26 @@ profile root — a card that points at the profile makes a reader hunt for the w
 
 ---
 
+## What's published
+
+| Project | Where |
+|---|---|
+| SolarScan | [repo](https://github.com/SaifEleslamElgalaly/solarscan) · [model](https://huggingface.co/saifElgalaly/solarscan-yolov8n-cls) · live in-browser demo on this site |
+| Sales Performance (Power BI) | [repo](https://github.com/SaifEleslamElgalaly/sales-performance-powerbi) |
+| Sales Analytics (Excel) | [repo](https://github.com/SaifEleslamElgalaly/sales-analytics-excel) · charts rendered on this site |
+| Food-101 | [repo](https://github.com/SaifEleslamElgalaly/food-101-classification) |
+
 ## Still to add
 
-| Project | What's missing |
+| Item | What's needed |
 |---|---|
-| SolarScan | Repository URL |
-| Customer Churn Prediction | Repo or Kaggle notebook URL · headline metrics (accuracy / ROC-AUC / F1) |
-| Food-101 Image Classification | Repo or Kaggle notebook URL · final test accuracy |
-| Sales Performance Dashboard (Power BI) | Publish-to-web URL, or a screenshot |
+| Power BI live embed | Publish-to-web URL — see below. A screenshot works too |
+| Kaggle notebook | `~/.kaggle/kaggle.json` so the notebook can be pushed |
+
+**Customer Churn was removed.** No code, data or metrics survived for it — no repo, no
+gist, nothing on Kaggle. On a page that claims every number comes from the project's own
+output, a card with no evidence behind it costs more than it adds. Add it back by
+dropping a project object into `PROJECTS` if the notebook turns up.
 
 ### Publishing the Power BI report as a live embed
 

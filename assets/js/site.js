@@ -199,32 +199,9 @@
     },
 
     {
-      id: 'churn',
-      // `tier: 'early'` drops a project below the "Earlier work" divider. These
-      // two are the oldest, have no surviving code or data, and come out
-      // entirely once there are newer projects to replace them.
-      tier: 'early',
-      name: 'Customer Churn Prediction',
-      tagline: 'Predicting which customers leave, and why',
-      metrics: [{ v: '5-fold', l: 'cross-validated' }],
-      metricNote: 'Evaluation method',
-      problem:
-        'Retention budget only pays off if it reaches the customers who are actually about ' +
-        'to leave, which means predicting churn before it happens.',
-      data: 'Customer records prepared and explored in pandas.',
-      approach:
-        'Exploratory data analysis to find which behaviours separate churners from the rest, ' +
-        'then feature selection, and models built with scikit-learn and visualised with matplotlib.',
-      result:
-        'Models assessed with cross-validation rather than a single split, so the reported ' +
-        'performance reflects how they behave on unseen customers.',
-      stack: ['Python', 'pandas', 'scikit-learn', 'matplotlib'],
-      links: [],
-      note: 'Headline metrics to be added — see README.',
-    },
-
-    {
       id: 'food101',
+      // `tier: 'early'` drops a project below the "Earlier work" divider.
+      // Strong work, but from March 2025 — framed as such rather than mixed in.
       tier: 'early',
       name: 'Food-101 Image Classification',
       tagline: 'Fine-tuned CNNs on a deliberately hard dataset',
@@ -519,7 +496,7 @@
         divider.innerHTML =
           '<div class="flex items-center gap-4 border-t border-line pt-6">' +
             '<span class="eyebrow">Earlier work</span>' +
-            '<span class="text-sm text-muted">First projects — kept for the record.</span>' +
+            '<span class="text-sm text-muted">An earlier project, kept for the record.</span>' +
           '</div>';
         host.appendChild(divider);
       }
