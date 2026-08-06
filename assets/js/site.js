@@ -85,6 +85,7 @@
                alt: 'Solar panel photographs labelled by the model with its predicted class and confidence score.' },
       links: [
         { label: 'Repository', href: 'https://github.com/SaifEleslamElgalaly/solarscan' },
+        { label: 'Kaggle notebook — leakage audit', href: 'https://www.kaggle.com/code/saifeleslamelgalaly/solarscan-benchmarking-three-architectures' },
         { label: 'Model on Hugging Face', href: 'https://huggingface.co/saifElgalaly/solarscan-yolov8n-cls' },
         { label: 'Defense presentation (PPTX, 4.0 MB)', href: 'assets/files/solarscan-defense-presentation.pptx' },
       ],
@@ -126,9 +127,15 @@
         cap: 'End-to-end demo: capture a panel photo, classify it, log it to the dashboard.',
       },
       caveat:
-        'These are validation-set figures. The team documented 35.8% train/val overlap in the ' +
-        'dataset and no held-out test split, so 91.67% is an upper bound rather than field ' +
-        'accuracy — a de-duplicated split and retrain was the agreed next step.',
+        'The 91.67% is a validation figure on a split that leaked. The original code shuffled ' +
+        'filenames and cut at 80%, but the dataset holds duplicate images under different ' +
+        'names, so copies landed on both sides and the model was scored on pictures it had ' +
+        'memorised — the team documented 35.8% train/val overlap and no held-out test set. ' +
+        'So I re-ran it properly: hashing every file found 91 redundant copies across 869 ' +
+        'images (10.5%), two of them carrying two different labels. Splitting on content hash ' +
+        'instead of filename makes leakage impossible, and retraining on that clean split ' +
+        'gives 85.5% top-1 and 0.83 macro-F1. That lower number is the honest one. The whole ' +
+        'audit is reproducible in the Kaggle notebook below.',
     },
 
     {
