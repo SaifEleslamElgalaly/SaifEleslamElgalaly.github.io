@@ -86,6 +86,10 @@
       links: [
         { label: 'Repository', href: 'https://github.com/SaifEleslamElgalaly/solarscan' },
         { label: 'Kaggle notebook — leakage audit', href: 'https://www.kaggle.com/code/saifeleslamelgalaly/solarscan-benchmarking-three-architectures' },
+        // Separate earlier exploration of the same problem, on a different
+        // dataset — kept as a link here rather than its own card so it
+        // supports the SolarScan story instead of competing with it.
+        { label: 'Earlier take — dust detection with InceptionV3', href: 'https://www.kaggle.com/code/saifeleslamelgalaly/dust-detection-on-solar-panel-using-inceptionv3' },
         { label: 'Model on Hugging Face', href: 'https://huggingface.co/saifElgalaly/solarscan-yolov8n-cls' },
         { label: 'Defense presentation (PPTX, 4.0 MB)', href: 'assets/files/solarscan-defense-presentation.pptx' },
       ],
@@ -232,6 +236,7 @@
       stack: ['Python', 'TensorFlow / Keras', 'InceptionV3', 'Transfer learning', 'scikit-learn'],
       links: [
         { label: 'Repository', href: 'https://github.com/SaifEleslamElgalaly/food-101-classification' },
+        { label: 'Kaggle notebook', href: 'https://www.kaggle.com/code/saifeleslamelgalaly/food-101-classification' },
       ],
     },
   ];
